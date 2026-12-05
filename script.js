@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalReservationForm = document.getElementById('modalReservationForm');
 
   // Contact number
-  const WHATSAPP_NUMBER = '919084655031';
+  const WHATSAPP_NUMBER = '919728825938';
 
   // 1. Set Default Check-in and Check-out dates (Today & Tomorrow)
   const today = new Date();
@@ -87,6 +87,14 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileMenuBtn.classList.remove('active');
         mainNavbar.classList.remove('mobile-active');
       });
+    });
+
+    // Close menu when tapping outside header on mobile
+    document.addEventListener('click', (e) => {
+      if (mainNavbar.classList.contains('mobile-active') && header && !header.contains(e.target)) {
+        mobileMenuBtn.classList.remove('active');
+        mainNavbar.classList.remove('mobile-active');
+      }
     });
   }
 
@@ -167,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const room = btn.getAttribute('data-room') || 'a Room';
       const msg = encodeURIComponent(`Jai Shri Ram! 🙏 I want to book ${room} at Birla Dharamshala, Ayodhya. Please confirm availability.`);
-      window.open(`https://wa.me/919084655031?text=${msg}`, '_blank');
+      window.open(`https://wa.me/919728825938?text=${msg}`, '_blank');
     });
   });
 
@@ -246,7 +254,7 @@ document.addEventListener('DOMContentLoaded', () => {
 🛏️ Room Type: ${roomType}
 👥 Guests: ${guests}
 Please confirm.`);
-      window.open(`https://wa.me/919084655031?text=${msg}`, '_blank');
+      window.open(`https://wa.me/919728825938?text=${msg}`, '_blank');
     });
   }
 
@@ -315,7 +323,10 @@ Please confirm.`);
   const feedbackCounter = document.getElementById('feedbackCounter');
 
   if (feedbackTrackContainer && feedbackTrack) {
-    const cardWidth = 351; // 325px card + 26px gap
+    const getCardStep = () => {
+      const firstCard = feedbackTrack.querySelector('.review-tilt-card');
+      return firstCard ? firstCard.offsetWidth + 26 : 351;
+    };
     const totalOriginalCards = 5;
     let scrollPos = 0;
     let isPaused = false;
@@ -336,7 +347,7 @@ Please confirm.`);
 
     const updateCounter = () => {
       const currentScroll = feedbackTrackContainer.scrollLeft;
-      const index = (Math.round(currentScroll / cardWidth) % totalOriginalCards) + 1;
+      const index = (Math.round(currentScroll / getCardStep()) % totalOriginalCards) + 1;
       if (feedbackCounter) {
         feedbackCounter.textContent = index < 10 ? `0${index}` : index;
       }
@@ -397,7 +408,7 @@ Please confirm.`);
       feedbackPrevBtn.addEventListener('click', () => {
         isPaused = true;
         const halfWidth = feedbackTrack.scrollWidth / 2;
-        scrollPos -= cardWidth;
+        scrollPos -= getCardStep();
         if (scrollPos < 0 && halfWidth > 0) scrollPos += halfWidth;
         feedbackTrackContainer.scrollTo({ left: scrollPos, behavior: 'smooth' });
         updateCounter();
@@ -409,7 +420,7 @@ Please confirm.`);
       feedbackNextBtn.addEventListener('click', () => {
         isPaused = true;
         const halfWidth = feedbackTrack.scrollWidth / 2;
-        scrollPos += cardWidth;
+        scrollPos += getCardStep();
         if (halfWidth > 0 && scrollPos >= halfWidth) scrollPos -= halfWidth;
         feedbackTrackContainer.scrollTo({ left: scrollPos, behavior: 'smooth' });
         updateCounter();
